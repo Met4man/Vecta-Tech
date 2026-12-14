@@ -39,7 +39,7 @@ export default function Motion() {
       mm.add({ motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 900px)" }, (ctx) => {
         const { motion, wide } = ctx.conditions as { motion: boolean; wide: boolean }
         if (!motion) {
-          q(".count").forEach((el) => (el.textContent = el.dataset.to ?? el.textContent))
+          q(".count").forEach((el) => (el.textContent = (el.dataset.to ?? "") + (el.dataset.suffix ?? "")))
           return
         }
 
@@ -70,8 +70,9 @@ export default function Motion() {
         q(".count").forEach((el) => {
           const to = Number(el.dataset.to ?? 0)
           const o = { v: 0 }
-          el.textContent = "0"
-          gsap.to(o, { v: to, duration: 1.6, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true }, onUpdate: () => (el.textContent = String(Math.round(o.v))) })
+          const suffix = el.dataset.suffix ?? ""
+          el.textContent = "0" + suffix
+          gsap.to(o, { v: to, duration: 1.6, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true }, onUpdate: () => (el.textContent = Math.round(o.v) + suffix) })
         })
 
         // Because GSAP arrives after first paint, anything already on screen has

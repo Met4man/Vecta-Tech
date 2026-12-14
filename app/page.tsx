@@ -2,6 +2,7 @@
 import { products, projects, securityServices, softwareServices, site } from "@/lib/site"
 import { Cta, Faq, SecHead, Statement, Steps, Title } from "@/components/blocks"
 import Console from "@/components/Console"
+import MeshGradient from "@/components/MeshGradient"
 import ProjectCard from "@/components/ProjectCard"
 import { Arrow, Code, Shield, productIcon } from "@/components/icons"
 
@@ -9,7 +10,7 @@ export default function Home() {
   return (
     <div className="home">
       <section className="hero">
-        <span className="hero-glow" aria-hidden="true" />
+        <MeshGradient className="hero-mesh" glowColor="var(--violet)" baseColor="var(--page)" speed={0.7} waveWidth={0.42} distortion={0.85} grain={0.06} />
         <span className="hero-grid" aria-hidden="true" />
         <div className="wrap hero-head">
           <p className="pill hf"><i>New</i> POS, ERP, Events and HR &amp; Payroll under one account</p>
