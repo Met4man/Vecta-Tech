@@ -2,6 +2,7 @@
 import { products, projects, securityServices, softwareServices, site } from "@/lib/site"
 import { Cta, Faq, SecHead, Statement, Steps, Title } from "@/components/blocks"
 import Console from "@/components/Console"
+import AppShowcase from "@/components/AppShowcase"
 import MeshGradient from "@/components/MeshGradient"
 import ProjectCard from "@/components/ProjectCard"
 import { Arrow, Code, Shield, productIcon } from "@/components/icons"
@@ -95,6 +96,8 @@ export default function Home() {
           <Steps />
         </div>
       </section>
+
+      <AppShowcase />
 
       <section className="sec">
         <div className="wrap">
