@@ -1,2 +1,2 @@
 # Vecta-Tech
-Vecta Tech Webdite
+Vecta Tech Web
