@@ -610,12 +610,12 @@ a.card:hover, .card-link:hover { translate: 0 -3px; box-shadow: 0 24px 40px -28p
    background is the no-WebGL fallback and reproduces the glow the hero had
    before, so the hero never loses its wash. */
 .mesh.hero-mesh {
-  inset: 0 0 auto 0; height: 760px; z-index: -2; opacity: .55; pointer-events: none;
-  background: radial-gradient(ellipse 55% 60% at 50% 34%, color-mix(in srgb, var(--lilac) 75%, transparent), transparent 72%);
-  -webkit-mask-image: linear-gradient(#000 58%, transparent 97%);
-  mask-image: linear-gradient(#000 58%, transparent 97%);
+  inset: 0 0 auto auto; right: 0; left: auto; width: min(62vw, 860px); height: 760px; z-index: -2; opacity: .92; pointer-events: none;
+  background: radial-gradient(ellipse 55% 60% at 60% 40%, color-mix(in srgb, var(--lilac) 75%, transparent), transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 65% 40%, #000 35%, transparent 85%);
+  mask-image: radial-gradient(ellipse 75% 80% at 65% 40%, #000 35%, transparent 85%);
 }
-[data-theme="dark"] .mesh.hero-mesh { opacity: .4; }
+[data-theme="dark"] .mesh.hero-mesh { opacity: .72; }
 
 /* ---------------------------------------------------------------------------
    Intro loader. Ported from the TriangleLoader SwiftUI template, tracing the

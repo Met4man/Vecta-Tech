@@ -13,7 +13,6 @@ export default function Home() {
         <MeshGradient className="hero-mesh" glowColor="var(--violet)" baseColor="var(--page)" speed={0.7} waveWidth={0.42} distortion={0.85} grain={0.06} />
         <span className="hero-grid" aria-hidden="true" />
         <div className="wrap hero-head">
-          <p className="pill hf"><i>New</i> POS, ERP, Events and HR &amp; Payroll under one account</p>
           <Title text={"Software that runs your business.\n*Security* that keeps it running."} />
           <p className="hero-text hf">
             {site.brand} builds web and mobile apps, enterprise systems and ready-made business products, and protects them with penetration testing, monitoring and staff training. One team, in Dar es Salaam.
