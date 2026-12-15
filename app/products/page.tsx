@@ -15,7 +15,7 @@ export default function Products() {
     <>
       <PageHero crumbs={[{ label: "Home", href: "/" }, { label: "Products" }]} kicker="Products" title={"Business apps,\n*one* account."} text={`${products.map((p) => p.name).join(", ")}: ready-made software for Tanzanian businesses, sharing one login and one set of data.`}>
         <Link href="/pricing" className="btn btn-dark">See pricing <Arrow size={16} /></Link>
-        <Link href="/contact" className="btn btn-ghost">Request a demo</Link>
+        <Link href="/contact" className="btn btn-ghost">Request a demo <Arrow size={16} /></Link>
       </PageHero>
 
       <section className="sec-sm">

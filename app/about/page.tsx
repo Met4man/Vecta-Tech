@@ -22,7 +22,7 @@ export default function About() {
     <>
       <PageHero kicker="About us" title={`A Tanzanian technology company for *software* and *security*.`} text={`${site.brand} designs and builds software for businesses, runs a family of ready-made business products, and protects both with a dedicated cybersecurity practice.`}>
         <Link href="/contact" className="btn btn-dark">Work with us <Arrow size={16} /></Link>
-        <Link href="/work" className="btn btn-ghost">See our work</Link>
+        <Link href="/work" className="btn btn-ghost">See our work <Arrow size={16} /></Link>
       </PageHero>
 
       <section className="sec-sm">

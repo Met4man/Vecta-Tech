@@ -33,7 +33,7 @@ export default function Cybersecurity() {
         text="Offensive testing, defensive monitoring and the people and policy side, for banks, SMEs and anyone holding customer data."
       >
         <Link href="/contact" className="btn btn-dark">Book a security assessment <Arrow size={16} /></Link>
-        <Link href="/pricing" className="btn btn-ghost">How pricing works</Link>
+        <Link href="/pricing" className="btn btn-ghost">How pricing works <Arrow size={16} /></Link>
       </PageHero>
 
       <section className="sec-sm">

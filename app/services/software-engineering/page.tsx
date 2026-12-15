@@ -20,7 +20,7 @@ export default function SoftwareEngineering() {
         text="Websites, mobile apps and enterprise systems designed, built and supported by one team, with security treated as part of quality."
       >
         <Link href="/contact" className="btn btn-dark">Start a project <Arrow size={16} /></Link>
-        <Link href="/work" className="btn btn-ghost">See our work</Link>
+        <Link href="/work" className="btn btn-ghost">See our work <Arrow size={16} /></Link>
       </PageHero>
 
       <section className="sec-sm">

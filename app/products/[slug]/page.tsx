@@ -60,7 +60,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             Request a demo <Arrow size={16} />
           </TrackedLink>
         )}
-        <Link href="/pricing" className="btn btn-ghost">See pricing</Link>
+        <Link href="/pricing" className="btn btn-ghost">See pricing <Arrow size={16} /></Link>
       </PageHero>
 
       {p.demo === "planned" && !demoLive ? (

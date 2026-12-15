@@ -106,7 +106,7 @@ export default function ContactForm() {
       </div>
 
       <button type="submit" className="btn btn-dark" style={{ justifySelf: "start" }} disabled={state === "sending"}>
-        {state === "sending" ? "Sending…" : "Send message"} {state === "sending" ? null : <Arrow size={16} />}
+        {state === "sending" ? "Sending…" : "Send message"} <Arrow size={16} />
       </button>
 
       <p className="fine" aria-live="polite">

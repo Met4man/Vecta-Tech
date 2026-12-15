@@ -57,14 +57,14 @@ void main() {
 
   float baseLuminance = dot(uBase, vec3(0.2126, 0.7152, 0.0722));
   float adaptiveGlow = baseLuminance > 0.5
-    ? min(1.0, pow(glow, 0.65) * 1.05)
-    : min(1.0, pow(glow, 0.65) * 1.2);
+    ? pow(glow, 1.35) * 0.45
+    : pow(glow, 1.35) * 0.5;
 
   vec3 color = mix(uBase, uGlow, adaptiveGlow);
 
   float noise = rnd(position + vec2(uTime * uSpeed * 50.0, -uTime * uSpeed * 50.0));
   float grainDirection = baseLuminance > 0.5 ? -1.0 : 1.0;
-  color = clamp(color + vec3(noise * uGrain * 0.36 * grainDirection), 0.0, 1.0);
+  color = clamp(color + vec3(noise * uGrain * 0.2 * grainDirection), 0.0, 1.0);
 
   gl_FragColor = vec4(color, 1.0);
 }
