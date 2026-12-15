@@ -1196,3 +1196,29 @@ html.anim.go .float:nth-child(2) { animation-delay: calc(var(--intro-at) + 1.06s
   .practice.light .tech-art { opacity: .34; }
   .practice.darkp .tech-art { opacity: .5; }
 }
+
+/* --------------------------------------------------------------- founder
+   The about page's "who you work with" card. A portrait beside a short bio:
+   the photo column is fixed so the text measure stays readable, and the frame
+   keeps a 4:5 ratio with object-fit so any portrait crops cleanly rather than
+   stretching. Flat surface, same rule and radius as the other cards. */
+.founder { display: grid; grid-template-columns: 340px 1fr; gap: clamp(22px, 3vw, 40px); align-items: start; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: clamp(22px, 2.6vw, 30px); }
+.founder-shot { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: var(--tint); border: 1px solid var(--rule); display: grid; place-items: center; }
+.founder-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.founder-avatar { width: 100%; height: 100%; display: block; }
+.founder-body { display: flex; flex-direction: column; gap: 10px; }
+.founder-name { font-size: calc((24px) * var(--ts)); line-height: 1.2; letter-spacing: -.03em; font-weight: 500; }
+.founder-role { font-size: calc((14px) * var(--ts)); color: var(--muted); margin-bottom: 6px; }
+.founder-bio { font-size: calc((16px) * var(--ts)); line-height: 1.6; color: var(--ink); max-width: 62ch; }
+.founder-creds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.founder-creds li { font-size: calc((12.5px) * var(--ts)); color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 11px; }
+.founder-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+.founder-links a { display: inline-flex; align-items: center; gap: 6px; font-size: calc((14px) * var(--ts)); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+.founder-links a:hover { border-bottom-color: currentColor; }
+
+/* Below the two-column threshold the portrait goes on top, capped so it does
+   not take a whole phone screen before the first line of the bio. */
+@media (max-width: 860px) {
+  .founder { grid-template-columns: 1fr; }
+  .founder-shot { max-width: 260px; }
+}

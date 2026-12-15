@@ -28,9 +28,13 @@ export const site = {
   tagline: "Software engineering and cybersecurity, built in Tanzania.",
   description:
     "Web and mobile apps, enterprise systems and business products from one Dar es Salaam team that also security-tests everything it builds.",
-  // TODO(owner): replace with your real details
-  email: "[YOUR EMAIL]",
-  phone: "[YOUR PHONE]",
+  // Owner contact, confirmed 15 Dec 2026. These are published on the site:
+  email: "msekena.d@gmail.com",
+  phone: "+255 749 604 110",
+  // WhatsApp, in wa.me form: country code first, digits only, no + and no spaces.
+  // Set, the contact form hands the enquiry to WhatsApp instead of posting it to
+  // the Resend route  -  see components/ContactForm.tsx. Empty falls back to email.
+  whatsapp: "255749604110",
   location: "Dar es Salaam, Tanzania",
   address: {
     // TODO(owner): street address, for LocalBusiness JSON-LD and the contact page.
@@ -588,3 +592,38 @@ export const faqs = [
   { q: "Will testing break our live system?", a: "We agree the scope and test window with you first, and can test a staging copy instead of production." },
   { q: "Who owns the code you write for us?", a: "On custom projects you own the code once the project is paid for." },
 ]
+
+/* ---------------------------------------------------------------- founder */
+// The owner, shown on /about. Written from the CV supplied 15 Dec 2026.
+// The section stays hidden while name, role or bio is a placeholder, so the
+// page never ships a card that says [YOUR FULL NAME].
+// TODO(owner): add a portrait and set photo. Until then the card draws the
+// stand-in in components/Avatar.tsx.
+export const founder = {
+  name: "David Msekena",
+  role: "Founder and CEO",
+  /** Two to four sentences. What you build, what you have shipped, what you care about. */
+  bio: "David founded Vecta Tech to bring the security work he had been doing inside a bank to the businesses that cannot keep a security team of their own. At Exim Bank he onboarded on-premises and cloud servers to Microsoft Defender for Endpoint, ran detection and response through Microsoft Sentinel, and wrote KQL queries to hunt lateral movement and anomalous account behaviour. He has since assessed web applications and APIs for broken authentication and data exposure, and built threat intelligence on OpenCTI mapped to MITRE ATT&CK.",
+  /**
+   * Optional second paragraph. Left empty is fine  -  one is enough.
+   */
+  bioMore: "He holds a First Class degree in Cyber Security from the Institute of Finance Management in Dar es Salaam, ranked in the top 2% at CTFzone Labs across binary exploitation, web, forensics and malware analysis, and designed and built PhishGuard, a phishing-detection extension for Gmail and Outlook. He is a founding member of the IFM Cyber Security Club.",
+  /** A file in /public, e.g. "/images/founder.jpg". Portrait, at least 800px wide. */
+  photo: "",
+  /** Optional. Certifications, degrees, memberships. Placeholders are dropped. */
+  credentials: [
+    "BSc Cyber Security, First Class  -  IFM",
+    "CRTA",
+    "TCM Linux 100",
+    "Microsoft Azure Fundamentals (in progress)",
+  ] as string[],
+  /** Optional. A personal LinkedIn, GitHub or similar. Empty hrefs are dropped. */
+  links: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/david-msekena-29bb8b296" },
+    { label: "GitHub", href: "https://github.com/Met4man" },
+  ] as { label: string; href: string }[],
+}
+
+/** The founder section renders only once the words are real. */
+export const founderLive =
+  !isPlaceholder(founder.name) && !isPlaceholder(founder.role) && !isPlaceholder(founder.bio)

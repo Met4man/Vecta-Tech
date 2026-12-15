@@ -22,6 +22,9 @@ export const Ticket = (p: P) => <Svg {...p}><path d="M4 7h16v3a2 2 0 000 4v3H4v-
 export const Users = (p: P) => <Svg {...p}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5" /><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2" /></Svg>
 export const Mail = (p: P) => <Svg {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5L12 13l8.5-6.5" /></Svg>
 export const Phone = (p: P) => <Svg {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" /></Svg>
+// A stroked bubble and handset rather than the WhatsApp wordmark glyph: it sits
+// with the rest of this set, and avoids shipping someone else's trademark artwork.
+export const WhatsApp = (p: P) => <Svg {...p}><path d="M3.4 20.6l1.3-3.9a8.2 8.2 0 113.1 3.1z" /><path d="M9.3 9.1c.2 1 .7 1.9 1.4 2.6.7.7 1.6 1.2 2.6 1.4l.9-1.1 1.7.9-.3 1.4c-1.5.3-3.3-.4-4.7-1.8s-2.1-3.2-1.8-4.7l1.4-.3z" /></Svg>
 export const Pin = (p: P) => <Svg {...p}><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></Svg>
 export const Quote = (p: P) => <Svg {...p}><path d="M9.5 6C6.8 7.2 5 9.8 5 13v5h5.5v-5.5H8c0-2 .6-3.4 2.3-4.3zM19 6c-2.7 1.2-4.5 3.8-4.5 7v5H20v-5.5h-2.5c0-2 .6-3.4 2.3-4.3z" fill="currentColor" stroke="none" /></Svg>
 export const Clock = (p: P) => <Svg {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5.5l3.5 2" /></Svg>

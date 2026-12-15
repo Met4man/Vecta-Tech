@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
-import { site } from "@/lib/site"
+import { founder, founderLive, isPlaceholder, site } from "@/lib/site"
 import { Cta, PageHero, SecHead, Statement } from "@/components/blocks"
 import { Arrow } from "@/components/icons"
+import Avatar from "@/components/Avatar"
 
 export const metadata: Metadata = {
   title: "About",
@@ -65,7 +67,57 @@ export default function About() {
         </div>
       </section>
 
-      {/* Team: add photos and names here when ready */}
+      {/* Who you work with. Hidden until lib/site.ts carries real words. */}
+      {founderLive && (
+        <section className="sec">
+          <div className="wrap">
+            <SecHead kicker="Who you work with" title="The person behind the work." />
+            <div className="founder" data-rise>
+              <figure className="founder-shot">
+                {founder.photo ? (
+                  <Image
+                    src={founder.photo}
+                    alt={`${founder.name}, ${founder.role} at ${site.brand}`}
+                    width={720}
+                    height={900}
+                    sizes="(max-width: 860px) 100vw, 340px"
+                    className="founder-img"
+                    priority={false}
+                  />
+                ) : (
+                  // No photograph yet. See components/Avatar.tsx.
+                  <Avatar className="founder-avatar" />
+                )}
+              </figure>
+
+              <div className="founder-body">
+                <h3 className="founder-name">{founder.name}</h3>
+                <p className="founder-role">{founder.role}</p>
+                <p className="founder-bio">{founder.bio}</p>
+                {!isPlaceholder(founder.bioMore) && <p className="founder-bio">{founder.bioMore}</p>}
+
+                {founder.credentials.filter((c) => !isPlaceholder(c)).length > 0 && (
+                  <ul className="founder-creds">
+                    {founder.credentials.filter((c) => !isPlaceholder(c)).map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                )}
+
+                {founder.links.filter((l) => !isPlaceholder(l.href)).length > 0 && (
+                  <p className="founder-links">
+                    {founder.links.filter((l) => !isPlaceholder(l.href)).map((l) => (
+                      <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer me">
+                        {l.label} <Arrow size={14} />
+                      </a>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <Cta title="Let's build something *together*." primary={{ label: "Contact us", href: "/contact" }} secondary={{ label: "See our work", href: "/work" }} />
     </>
