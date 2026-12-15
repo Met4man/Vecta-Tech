@@ -9,10 +9,11 @@ type ST = typeof import("gsap/ScrollTrigger").ScrollTrigger
 /**
  * Every scroll-linked motion on the site, set up again on each page.
  * Mark elements with classes / attributes and they animate:
- *   .hw            headline words rise out of their .mask
- *   .hf            hero copy fades up after the headline
  *   .device        hero product stands up as it scrolls in
  *   .float-in      floating cards drift
+ *
+ * The hero entrance (.hw, .hf, .device-wrap, .float) is NOT here: it is armed
+ * before first paint in app/globals.css and app/layout.tsx.
  *   .bword         statement words ink in as you scroll
  *   .stat-rule     hairlines draw in;  .count[data-to] counts up
  *   [data-rise]    rises in once, in batches
@@ -45,11 +46,13 @@ export default function Motion() {
 
         gsap.fromTo(".progress", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.3 } })
 
-        const intro = gsap.timeline({ defaults: { ease: "power4.out" } })
-        if (q(".hw").length) intro.from(".hw", { yPercent: 118, rotate: 3, duration: 1.15, stagger: 0.05 })
-        if (q(".hf").length) intro.from(".hf", { y: 18, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, "-=0.8")
-        if (q(".device-wrap").length) intro.from(".device-wrap", { y: 140, autoAlpha: 0, duration: 1.3 }, "-=0.75")
-        if (q(".float").length) intro.from(".float", { x: 70, autoAlpha: 0, duration: 1.1, stagger: 0.14 }, "-=0.9")
+        // The hero entrance used to live here. It does not any more: GSAP is
+        // imported at idle, so everything above the fold has already been
+        // painted in place by the time a `from` tween could pull it offstage,
+        // which reads as a flicker rather than an entrance. It is now armed
+        // before first paint  -  see the entrance block in app/globals.css,
+        // the inline script in app/layout.tsx and components/Intro.tsx  -  and
+        // this file keeps only the scroll-linked work.
 
         const device = one(".device")
         if (device)

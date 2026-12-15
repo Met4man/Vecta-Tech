@@ -3,15 +3,14 @@ import { products, projects, securityServices, softwareServices, site } from "@/
 import { Cta, Faq, SecHead, Statement, Steps, Title } from "@/components/blocks"
 import Console from "@/components/Console"
 import AppShowcase from "@/components/AppShowcase"
-import MeshGradient from "@/components/MeshGradient"
 import ProjectCard from "@/components/ProjectCard"
+import TechArt from "@/components/TechArt"
 import { Arrow, Code, Shield, productIcon } from "@/components/icons"
 
 export default function Home() {
   return (
     <div className="home">
       <section className="hero">
-        <MeshGradient className="hero-mesh" glowColor="var(--violet)" baseColor="var(--page)" speed={0.7} waveWidth={0.42} distortion={0.85} grain={0.06} />
         <span className="hero-grid" aria-hidden="true" />
         <div className="wrap hero-head">
           <Title text={"Software that runs your business.\n*Security* that keeps it running."} />
@@ -19,7 +18,7 @@ export default function Home() {
             {site.brand} builds web and mobile apps, enterprise systems and ready-made business products, and protects them with penetration testing, monitoring and staff training. One team, in Dar es Salaam.
           </p>
           <div className="hero-ctas hf">
-            <Link href="/services" className="btn btn-lilac">Explore services</Link>
+            <Link href="/services" className="btn btn-ghost">Explore services <Arrow size={16} /></Link>
             <Link href="/contact" className="btn btn-dark">Start a project <Arrow size={16} /></Link>
           </div>
         </div>
@@ -51,6 +50,7 @@ export default function Home() {
           <SecHead kicker="Services" title="Two practices, one standard." />
           <div className="grid g2">
             <Link href="/services/software-engineering" className="practice light" data-rise>
+              <TechArt variant="build" />
               <span className="drop-ic" style={{ width: 52, height: 52, borderRadius: 14 }}><Code size={24} /></span>
               <p className="k">Build</p>
               <h3 className="h2">Software engineering</h3>
@@ -59,7 +59,7 @@ export default function Home() {
               <span className="card-foot">Software engineering <Arrow size={16} /></span>
             </Link>
             <Link href="/services/cybersecurity" className="practice darkp dark" data-rise>
-              <span className="practice-orb" aria-hidden="true" />
+              <TechArt variant="protect" />
               <span className="drop-ic" style={{ width: 52, height: 52, borderRadius: 14, background: "rgba(240,232,255,.1)", color: "var(--lilac)" }}><Shield size={24} /></span>
               <p className="k">Protect</p>
               <h3 className="h2">Cybersecurity</h3>
@@ -74,7 +74,8 @@ export default function Home() {
       <section className="sec">
         <div className="wrap">
           <SecHead kicker="Products" title="Ready-made apps for Tanzanian businesses." text="Start with one product and add the rest as you grow. They share one account, one login and one set of data." action={<Link href="/products" className="btn btn-ghost">All products <Arrow size={16} /></Link>} />
-          <div className="grid g4">
+          {/* Divided by hairlines rather than drawn as four cards: see .g-rule. */}
+          <div className="g-rule">
             {products.map((p) => {
               const Ic = productIcon[p.slug]
               return (

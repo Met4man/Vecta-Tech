@@ -26,7 +26,9 @@ export function Title({ text, as = "h1", className = "h1" }: { text: string; as?
       {ws.map((w, i) => (
         <React.Fragment key={i}>
           <span className="mask">
-            <span className={"hw" + (w.mark ? " violet" : "")}>{w.word}</span>
+            {/* --i is the word index. The entrance in globals.css staggers from it, so a
+                headline of any length keeps the same per-word cadence. */}
+            <span className={"hw" + (w.mark ? " violet" : "")} style={{ "--i": i } as React.CSSProperties}>{w.word}</span>
           </span>
           {w.br ? <br /> : i < ws.length - 1 ? " " : null}
         </React.Fragment>
@@ -171,7 +173,7 @@ export function Cta({ title = "Tell us what you want to *build*, or *protect*.",
           <p>{text}</p>
           <div className="hero-ctas" style={{ marginTop: 8 }}>
             <Link href={primary.href} className="btn btn-light">{primary.label} <Arrow size={16} /></Link>
-            <Link href={secondary.href} className="btn btn-outline-light">{secondary.label}</Link>
+            <Link href={secondary.href} className="btn btn-outline-light">{secondary.label} <Arrow size={16} /></Link>
           </div>
         </CtaGlow>
       </div>
