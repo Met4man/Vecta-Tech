@@ -6,3 +6,7 @@ out
 .env*.local
 *.tsbuildinfo
 .DS_Store
+
+# Unlicensed source material: rawpixel previews with the watermark burned in.
+# Kept on disk as a reference, never committed - a clone would redistribute them.
+assets-unlicensed/*.jpg
